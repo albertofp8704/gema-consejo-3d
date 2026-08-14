@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gema — Consejo de CEOs · el Fundador en el trono</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #f0e6d2;
+      --mute: #a89880;
+      --athena: #8eb4d8;
+      --daedalus: #c4924a;
+      --prometheus: #e07038;
+      --founder: #e8c36a;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: #07060a; color: var(--ink); font-family: Outfit, system-ui, sans-serif; overflow-x: hidden; overflow-y: auto; }
+    .world {
+      position: relative; min-height: 260vh;
+      background: #07060a url("fundador_trono.jpg") center 8%/cover no-repeat;
+    }
+    .world::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 18%, rgba(180,40,20,.18), transparent 42%),
+        linear-gradient(180deg, rgba(7,6,10,.2) 0%, rgba(7,6,10,.35) 46%, rgba(7,6,10,.88) 100%);
+      pointer-events: none;
+    }
+    header {
+      position: relative; z-index: 4;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      padding: 24px 36px 0;
+    }
+    header h1 {
+      margin: 0; font-family: "Cormorant Garamond", serif;
+      font-size: 34px; font-weight: 500;
+    }
+    header p { margin: 4px 0 0; color: var(--mute); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+    .seat { text-align: right; color: var(--founder); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+    .seat b { display: block; font-family: "Cormorant Garamond", serif; font-size: 22px; font-weight: 500; color: var(--ink); }
+    .stage { position: relative; min-height: 175vh; margin: 24px 5vw 0; perspective: 1400px; z-index: 3; }
+    .rig { min-height: 175vh; transform-style: preserve-3d; transition: transform .12s linear; }
+    .ceo, .founder {
+      position: absolute; cursor: pointer; transform-style: preserve-3d;
+    }
+    .founder { left: 50%; top: 8px; transform: translateX(-50%); width: 180px; z-index: 2; }
+    .ceo { width: 168px; }
+    .ceo[data-id="athena"] { left: 4%; top: 58vh; }
+    .ceo[data-id="daedalus"] { left: 50%; top: 118vh; transform: translateX(-50%); }
+    .ceo[data-id="prometheus"] { right: 4%; top: 64vh; }
+    .face {
+      display: block; object-fit: cover;
+      border: 1px solid rgba(232,195,106,.35);
+      box-shadow: 0 18px 40px rgba(0,0,0,.55), 0 0 0 6px rgba(0,0,0,.25);
+      transition: transform .4s ease, box-shadow .4s ease;
+    }
+    .ceo .face { width: 168px; height: 168px; border-radius: 50%; }
+    .founder .face {
+      width: 180px; height: 226px; border-radius: 10px 10px 48px 48px;
+      object-position: center 12%;
+      box-shadow: 0 22px 50px rgba(0,0,0,.6), 0 0 0 1px var(--founder), 0 0 34px rgba(232,195,106,.25);
+    }
+    .speak .face {
+      transform: translateZ(28px) scale(1.04);
+      box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 0 2px var(--glow), 0 0 28px color-mix(in srgb, var(--glow) 50%, transparent);
+    }
+    .ceo[data-id="athena"] { --glow: var(--athena); }
+    .ceo[data-id="daedalus"] { --glow: var(--daedalus); }
+    .ceo[data-id="prometheus"] { --glow: var(--prometheus); }
+    .founder { --glow: var(--founder); }
+    .meta { margin-top: 10px; text-align: center; }
+    .meta .name { font-family: "Cormorant Garamond", serif; font-size: 24px; }
+    .meta .role { color: var(--mute); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+    .voice {
+      margin-top: 7px; border: 1px solid rgba(232,228,216,.2);
+      background: rgba(7,6,10,.4); color: var(--mute);
+      font: 10px/1 Outfit, sans-serif; letter-spacing: .14em; text-transform: uppercase;
+      padding: 6px 9px; border-radius: 999px; cursor: pointer;
+    }
+    .dock {
+      position: relative; margin: 48px 28px 40px; z-index: 5;
+      display: grid; grid-template-columns: 1.25fr .75fr; gap: 16px;
+    }
+    .log, aside {
+      background: rgba(10,8,8,.66); backdrop-filter: blur(16px);
+      border: 1px solid rgba(232,195,106,.14); border-radius: 16px;
+    }
+    .log { padding: 16px 18px 12px; min-height: 210px; }
+    .log h2, .tag {
+      margin: 0 0 10px; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--mute); font-weight: 400;
+    }
+    .line { display: none; margin: 0 0 10px; }
+    .line.on { display: block; animation: rise .45s ease; }
+    .line .who { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 3px; }
+    .line[data-id="athena"] .who { color: var(--athena); }
+    .line[data-id="daedalus"] .who { color: var(--daedalus); }
+    .line[data-id="prometheus"] .who { color: var(--prometheus); }
+    .line[data-id="founder"] .who { color: var(--founder); }
+    .line q { font-family: "Cormorant Garamond", serif; font-size: 21px; font-style: italic; quotes: "“" "”"; }
+    aside { padding: 16px 18px; color: var(--mute); font-size: 13px; line-height: 1.55; }
+    aside strong { color: var(--ink); font-weight: 500; }
+    .toast {
+      position: fixed; top: 24px; left: 50%; transform: translateX(-50%) translateY(-12px);
+      background: rgba(10,8,8,.88); border: 1px solid rgba(232,195,106,.3);
+      padding: 10px 16px; border-radius: 999px; font-size: 13px; opacity: 0; pointer-events: none;
+      transition: .3s ease; z-index: 9;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @media (max-width: 900px) {
+      .dock { grid-template-columns: 1fr; }
+      .ceo, .founder { width: 110px; }
+      .ceo .face { width: 110px; height: 110px; }
+      .founder .face { width: 110px; height: 138px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="world">
+    <header>
+      <div>
+        <h1>Consejo de CEOs</h1>
+        <p>Desplaza hacia abajo para ver a todos · laboratorio · no es producción</p>
+      </div>
+      <div class="seat">El Fundador<br /><b>ocupa el trono</b></div>
+    </header>
+
+    <div class="stage">
+      <div class="rig" id="rig">
+        <article class="founder" data-id="founder">
+          <img class="face" src="fundador_trono.jpg" alt="El Fundador" />
+          <div class="meta">
+            <div class="name">Dr. Alberto</div>
+            <div class="role">El Fundador · soberano</div>
+            <button class="voice" type="button">Voz · próximamente</button>
+          </div>
+        </article>
+        <article class="ceo" data-id="athena">
+          <img class="face" src="athena.jpg" alt="Athena" />
+          <div class="meta">
+            <div class="name">Athena</div>
+            <div class="role">Arquitecta · sabiduría crítica</div>
+            <button class="voice" type="button">Voz · próximamente</button>
+          </div>
+        </article>
+        <article class="ceo" data-id="daedalus">
+          <img class="face" src="daedalus.jpg" alt="Daedalus" />
+          <div class="meta">
+            <div class="name">Daedalus</div>
+            <div class="role">Constructor · ingeniería responsable</div>
+            <button class="voice" type="button">Voz · próximamente</button>
+          </div>
+        </article>
+        <article class="ceo" data-id="prometheus">
+          <img class="face" src="prometheus.jpg" alt="Prometheus" />
+          <div class="meta">
+            <div class="name">Prometheus</div>
+            <div class="role">Laboratorio · imaginación contenida</div>
+            <button class="voice" type="button">Voz · próximamente</button>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="dock">
+      <section class="log">
+        <h2>Conversación de muestra · sin valor de decisión</h2>
+        <div class="line" data-id="prometheus"><div class="who">Prometheus</div><q>El terreno ya tiene cara. El trono no está vacío.</q></div>
+        <div class="line" data-id="athena"><div class="who">Athena</div><q>Bien. Un asiento ocupado por el Fundador no finge autoridad. La nombra.</q></div>
+        <div class="line" data-id="daedalus"><div class="who">Daedalus</div><q>Si esto sobrevive, lo vuelvo estructura. Hoy es prototipo.</q></div>
+        <div class="line" data-id="founder"><div class="who">El Fundador</div><q>Coordinan. No soberanan. La puerta última es mía.</q></div>
+        <div class="line" data-id="prometheus"><div class="who">Prometheus</div><q>Argus y Astraea siguen ausentes. El hueco se ve desde el trono.</q></div>
+      </section>
+      <aside>
+        <p class="tag">Corrección al previo</p>
+        <strong>El Fundador está en el trono.</strong> Corona, antorchas, mandato visible. Los tres CEOs permanecen abajo, en su símbolo.
+        <br /><br />
+        La muestra está etiquetada: no es una decisión. La voz sigue desactivada.
+        <br /><br />
+        Prototipo aislado · requiere Daedalus si sobrevive.
+      </aside>
+    </div>
+  </div>
+  <div class="toast" id="toast">La voz llega después. El rostro ya está.</div>
+  <script>
+    const rig = document.getElementById("rig");
+    const lines = [...document.querySelectorAll(".line")];
+    const voices = Object.fromEntries([...document.querySelectorAll("[data-id]")].map((n) => [n.dataset.id, n]));
+    let i = 0;
+    function beat() {
+      document.querySelectorAll("[data-id]").forEach((n) => n.classList.remove("speak"));
+      if (i >= lines.length) { lines.forEach((n) => n.classList.add("on")); return; }
+      lines.slice(0, i + 1).forEach((n) => n.classList.add("on"));
+      const who = voices[lines[i].dataset.id];
+      if (who) who.classList.add("speak");
+      i += 1;
+      setTimeout(beat, 2600);
+    }
+    beat();
+    window.addEventListener("mousemove", (e) => {
+      rig.style.transform = `rotateY(${(e.clientX / innerWidth - 0.5) * 10}deg) rotateX(${(e.clientY / innerHeight - 0.5) * -6}deg)`;
+    });
+    document.querySelectorAll(".voice").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const t = document.getElementById("toast");
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 1800);
+      });
+    });
+  </script>
+</body>
+</html>
